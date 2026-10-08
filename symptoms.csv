@@ -1,0 +1,31 @@
+symptoms,disease
+fever,Flu
+fever cough,Flu
+fever headache,Flu
+fever cough headache,Flu
+body pain fever,Flu
+chills fever,Flu
+cough cold,Common Cold
+cough sore throat,Common Cold
+runny nose sneezing,Common Cold
+runny nose cough,Common Cold
+sneezing sore throat,Common Cold
+cold cough headache,Common Cold
+headache nausea,Migraine
+headache sensitivity to light,Migraine
+headache vomiting,Migraine
+severe headache nausea,Migraine
+headache dizziness,Migraine
+throbbing headache light sensitivity,Migraine
+stomach pain vomiting,Food Poisoning
+stomach pain diarrhea,Food Poisoning
+vomiting diarrhea,Food Poisoning
+nausea vomiting stomach pain,Food Poisoning
+diarrhea stomach pain,Food Poisoning
+stomach cramps diarrhea,Food Poisoning
+itchy eyes sneezing,Allergy
+skin rash itching,Allergy
+runny nose itchy eyes,Allergy
+sneezing itchy nose,Allergy
+skin itching rash,Allergy
+watery eyes sneezing,Allergy

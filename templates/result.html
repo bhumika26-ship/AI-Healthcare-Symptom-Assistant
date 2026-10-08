@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 0;
+    }
+
+    nav {
+        background: #1f2937;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        margin-left: 20px;
+    }
+
+    .container {
+        max-width: 750px;
+        margin: 50px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1f2937;
+    }
+
+    .icon {
+        text-align: center;
+        font-size: 55px;
+    }
+
+    .prediction {
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        margin: 20px 0;
+        color: #2563eb;
+    }
+
+    .confidence-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 25px;
+    }
+
+    .progress-container {
+        width: 100%;
+        height: 25px;
+        background: #e5e7eb;
+        border-radius: 20px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: #2563eb;
+        width: 0%;
+        transition: width 0.8s ease;
+    }
+
+    .confidence-value {
+        text-align: center;
+        font-weight: bold;
+        margin-top: 8px;
+    }
+
+    .symptoms,
+    .advice,
+    .emergency,
+    .disclaimer {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .symptoms {
+        background: #eff6ff;
+    }
+
+    .advice {
+        background: #f0fdf4;
+    }
+
+    .advice li {
+        margin: 10px 0;
+    }
+
+    .disclaimer {
+        background: #fff7ed;
+        font-size: 14px;
+    }
+
+    .emergency {
+        background: #fee2e2;
+        border: 2px solid #dc2626;
+        color: #991b1b;
+    }
+
+    .buttons {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 20px;
+        margin: 5px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        background: #2563eb;
+        color: white;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .emergency-btn {
+        background: #dc2626;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            margin: 20px;
+            padding: 20px;
+        }
+
+        .btn {
+            display: block;
+            margin: 10px 0;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<nav>
+    <div>
+        <a href="/">🩺 AI Healthcare</a>
+    </div>
+
+```
+<div>
+    <a href="/">Home</a>
+    <a href="/history">History</a>
+</div>
+```
+
+</nav>
+
+<div class="container">
+
+
+{% if emergency %}
+
+    <div class="icon">🚨</div>
+
+    <h1>Emergency Warning</h1>
+
+    <div class="emergency">
+        <p><strong>You selected an emergency-related symptom.</strong></p>
+
+        <p>
+            Chest pain or serious difficulty breathing can require
+            immediate medical attention.
+        </p>
+
+        <p>
+            <strong>
+                Please seek urgent medical help or contact your local emergency service.
+            </strong>
+        </p>
+    </div>
+
+    <div class="symptoms">
+        <h3>Selected Symptoms</h3>
+        <p>{{ symptoms }}</p>
+    </div>
+
+    <div class="buttons">
+        <a href="/" class="btn emergency-btn">🔄 Check Again</a>
+        <a href="/history" class="btn">📋 View History</a>
+    </div>
+
+{% else %}
+
+    <div class="icon">🤖</div>
+
+    <h1>Prediction Result</h1>
+
+    <div class="prediction">
+        {{ prediction }}
+    </div>
+
+    <div class="confidence-title">
+        📊 Prediction Confidence
+    </div>
+
+    {% if confidence != "N/A" %}
+
+        <div class="progress-container">
+            <div class="progress-bar" id="confidenceBar"></div>
+        </div>
+
+        <div class="confidence-value">
+            {{ confidence }}
+        </div>
+
+        <script>
+            const confidenceText = "{{ confidence }}";
+
+            const confidenceNumber =
+                parseFloat(confidenceText.replace("%", ""));
+
+            document.getElementById("confidenceBar").style.width =
+                confidenceNumber + "%";
+        </script>
+
+    {% else %}
+
+        <div class="confidence-value">
+            N/A
+        </div>
+
+    {% endif %}
+
+    <div class="symptoms">
+        <h3>🤒 Selected Symptoms</h3>
+        <p>{{ symptoms }}</p>
+    </div>
+
+    <div class="advice">
+        <h3>💡 General Health Advice</h3>
+
+        <ul>
+            {% if advice %}
+
+                {% for item in advice %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+
+            {% else %}
+
+                <li>Get adequate rest and sleep.</li>
+                <li>Drink enough water and stay hydrated.</li>
+                <li>Monitor your symptoms regularly.</li>
+                <li>Maintain a healthy and balanced diet.</li>
+                <li>
+                    Consult a healthcare professional if symptoms become
+                    severe or persistent.
+                </li>
+
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="disclaimer">
+        ⚠️ <strong>Medical Disclaimer:</strong>
+
+        This application is an educational AI-based symptom prediction
+        system. It does not provide a medical diagnosis and should not
+        replace advice from a qualified healthcare professional.
+    </div>
+
+    <div class="buttons">
+        <a href="/" class="btn">🔄 Check Again</a>
+        <a href="/history" class="btn">📋 View History</a>
+    </div>
+
+{% endif %}
+```
+
+</div>
+
+</body>
+</html>

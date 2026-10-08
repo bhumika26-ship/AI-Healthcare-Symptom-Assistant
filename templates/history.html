@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        nav {
+            background: #1e3a5f;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a5f;
+        }
+
+        .stats {
+            text-align: center;
+            background: #eef6ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .stats-number {
+            font-size: 35px;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        .stats-text {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: white;
+            padding: 14px;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f5f8fc;
+        }
+
+        .prediction {
+            font-weight: bold;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 5px;
+            border-radius: 7px;
+            text-decoration: none;
+            color: white;
+            background: #1e3a5f;
+        }
+
+        .clear {
+            background: #c62828;
+        }
+
+        .clear:hover {
+            background: #a61c1c;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .disclaimer {
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<nav>
+
+    <a href="/">🏠 Home</a>
+
+    <a href="/">🔍 Check Symptoms</a>
+
+    <a href="/history">📋 History</a>
+
+</nav>
+
+
+<div class="container">
+
+
+    <h1>
+        📋 Prediction History
+    </h1>
+
+
+    <!-- Total Predictions -->
+
+    <div class="stats">
+
+        <div class="stats-number">
+            {{ total_predictions }}
+        </div>
+
+        <div class="stats-text">
+            Total Predictions
+        </div>
+
+    </div>
+
+
+    {% if records %}
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Date & Time</th>
+
+                    <th>Symptoms</th>
+
+                    <th>Prediction</th>
+
+                    <th>Confidence</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        {{ record[0] }}
+                    </td>
+
+                    <td>
+                        {{ record[1] }}
+                    </td>
+
+                    <td class="prediction">
+                        {{ record[2] }}
+                    </td>
+
+                    <td>
+                        {{ record[3] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty">
+
+        <h3>
+            📭 No Prediction History
+        </h3>
+
+        <p>
+            Your prediction history will appear here.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- Buttons -->
+
+    <div class="buttons">
+
+        <a href="/" class="button">
+            ← Check Symptoms
+        </a>
+
+        {% if records %}
+
+        <a href="/clear-history"
+           class="button clear"
+           onclick="return confirm('Are you sure you want to clear all prediction history?');">
+
+            🗑️ Clear History
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <p class="disclaimer">
+
+        ⚕️ This application is for educational purposes only
+        and does not replace professional medical advice.
+
+    </p>
+
+
+</div>
+
+
+</body>
+
+</html>

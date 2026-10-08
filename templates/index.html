@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Healthcare Symptom Assistant</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #222;
+        }
+
+        nav {
+            background: #1e3a5f;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e3a5f;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .symptoms {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .symptom {
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .symptom:hover {
+            background: #e2e8f0;
+        }
+
+        .emergency {
+            margin-top: 25px;
+            padding: 15px;
+            background: #fff3cd;
+            border-left: 5px solid #ff9800;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #1e3a5f;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16304d;
+        }
+
+        .disclaimer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .symptoms {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 20px;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">🏠 Home</a>
+    <a href="/">🔍 Check Symptoms</a>
+    <a href="/history">📋 History</a>
+</nav>
+
+<div class="container">
+
+    <h1>🩺 AI Healthcare Symptom Assistant</h1>
+
+    <p class="subtitle">
+        Select the symptoms you are experiencing
+    </p>
+
+    <form method="POST" action="/predict">
+
+        <div class="symptoms">
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="fever">
+                Fever
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="cough">
+                Cough
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="cold">
+                Cold
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="headache">
+                Headache
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="fatigue">
+                Fatigue
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="body_pain">
+                Body Pain
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="sore_throat">
+                Sore Throat
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="nausea">
+                Nausea
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="vomiting">
+                Vomiting
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="stomach_pain">
+                Stomach Pain
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="dizziness">
+                Dizziness
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="weakness">
+                Weakness
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="chest_pain">
+                🚨 Chest Pain
+            </label>
+
+            <label class="symptom">
+                <input type="checkbox" name="symptoms" value="shortness_of_breath">
+                🚨 Shortness of Breath
+            </label>
+
+        </div>
+
+        <div class="emergency">
+            ⚠️ <b>Emergency symptoms:</b>
+            If you have severe chest pain or serious difficulty breathing,
+            seek immediate medical attention.
+        </div>
+
+        <button type="submit">
+            🔍 Check Symptoms
+        </button>
+
+    </form>
+
+    <p class="disclaimer">
+        ⚕️ This application is for educational purposes only and
+        does not replace professional medical advice.
+    </p>
+
+</div>
+
+</body>
+</html>
