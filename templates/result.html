@@ -1,300 +1,463 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Result</title>
 
+    <title>AI Healthcare | Prediction Result</title>
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f4f7fb;
-        margin: 0;
-        padding: 0;
-    }
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    nav {
-        background: #1f2937;
-        padding: 15px 30px;
-        display: flex;
-        justify-content: space-between;
-    }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7ff;
+            color: #172554;
+            min-height: 100vh;
+        }
 
-    nav a {
-        color: white;
-        text-decoration: none;
-        font-weight: bold;
-        margin-left: 20px;
-    }
+        nav {
+            background: #ffffff;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
 
-    .container {
-        max-width: 750px;
-        margin: 50px auto;
-        background: white;
-        padding: 35px;
-        border-radius: 15px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-    }
+        .logo {
+            color: #2563eb;
+            font-size: 23px;
+            font-weight: 800;
+            text-decoration: none;
+        }
 
-    h1 {
-        text-align: center;
-        color: #1f2937;
-    }
+        nav .links a {
+            color: #475569;
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
 
-    .icon {
-        text-align: center;
-        font-size: 55px;
-    }
+        nav .links a:hover {
+            color: #2563eb;
+        }
 
-    .prediction {
-        text-align: center;
-        font-size: 28px;
-        font-weight: bold;
-        margin: 20px 0;
-        color: #2563eb;
-    }
+        .page-header {
+            text-align: center;
+            padding: 45px 20px 20px;
+        }
 
-    .confidence-title {
-        font-size: 18px;
-        font-weight: bold;
-        margin-top: 25px;
-    }
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #2563eb;
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
 
-    .progress-container {
-        width: 100%;
-        height: 25px;
-        background: #e5e7eb;
-        border-radius: 20px;
-        overflow: hidden;
-        margin-top: 10px;
-    }
+        .page-header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            color: #172554;
+        }
 
-    .progress-bar {
-        height: 100%;
-        background: #2563eb;
-        width: 0%;
-        transition: width 0.8s ease;
-    }
+        .page-header p {
+            color: #64748b;
+            line-height: 1.6;
+        }
 
-    .confidence-value {
-        text-align: center;
-        font-weight: bold;
-        margin-top: 8px;
-    }
-
-    .symptoms,
-    .advice,
-    .emergency,
-    .disclaimer {
-        margin-top: 25px;
-        padding: 20px;
-        border-radius: 10px;
-    }
-
-    .symptoms {
-        background: #eff6ff;
-    }
-
-    .advice {
-        background: #f0fdf4;
-    }
-
-    .advice li {
-        margin: 10px 0;
-    }
-
-    .disclaimer {
-        background: #fff7ed;
-        font-size: 14px;
-    }
-
-    .emergency {
-        background: #fee2e2;
-        border: 2px solid #dc2626;
-        color: #991b1b;
-    }
-
-    .buttons {
-        text-align: center;
-        margin-top: 30px;
-    }
-
-    .btn {
-        display: inline-block;
-        padding: 12px 20px;
-        margin: 5px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-        background: #2563eb;
-        color: white;
-    }
-
-    .btn:hover {
-        opacity: 0.9;
-    }
-
-    .emergency-btn {
-        background: #dc2626;
-    }
-
-    @media (max-width: 600px) {
         .container {
-            margin: 20px;
+            max-width: 850px;
+            margin: 25px auto 60px;
+            padding: 0 20px;
+        }
+
+        .result-card {
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 22px;
+            box-shadow: 0 12px 40px rgba(37,99,235,0.08);
+            border: 1px solid #e5edff;
+        }
+
+        .result-icon {
+            width: 75px;
+            height: 75px;
+            background: #eff6ff;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 22px;
+        }
+
+        .result-label {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .prediction {
+            text-align: center;
+            color: #2563eb;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 12px 0 30px;
+            overflow-wrap: anywhere;
+        }
+
+        .section {
+            background: #f8faff;
+            border: 1px solid #e8efff;
+            padding: 24px;
+            border-radius: 16px;
+            margin-top: 22px;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #1e3a8a;
+        }
+
+        .confidence-value {
+            font-size: 25px;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 13px;
+            background: #dbeafe;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 20px;
+            transition: width 1.2s ease;
+        }
+
+        .symptom-text {
+            color: #475569;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .advice {
+            background: #f0fdf4;
+            border-color: #dcfce7;
+        }
+
+        .advice h3 {
+            color: #166534;
+        }
+
+        .advice ul {
+            padding-left: 22px;
+            color: #365b45;
+            line-height: 1.9;
+        }
+
+        .advice li {
+            padding-left: 5px;
+            margin-bottom: 7px;
+        }
+
+        .disclaimer {
+            margin-top: 24px;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 14px;
             padding: 20px;
+            color: #9a3412;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 30px;
         }
 
         .btn {
-            display: block;
-            margin: 10px 0;
+            display: inline-block;
+            padding: 14px 23px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
         }
-    }
-</style>
-```
 
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-secondary:hover {
+            background: #dbeafe;
+        }
+
+        .emergency-card {
+            background: #fff;
+            border: 2px solid #fecaca;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(220,38,38,0.08);
+        }
+
+        .emergency-card .result-icon {
+            background: #fee2e2;
+        }
+
+        .emergency-card h2 {
+            text-align: center;
+            color: #b91c1c;
+            margin-bottom: 22px;
+        }
+
+        .emergency-message {
+            background: #fef2f2;
+            color: #991b1b;
+            padding: 22px;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            nav .links a {
+                margin: 0 9px;
+                font-size: 14px;
+            }
+
+            .page-header h1 {
+                font-size: 27px;
+            }
+
+            .result-card,
+            .emergency-card {
+                padding: 23px;
+            }
+
+            .prediction {
+                font-size: 24px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <nav>
-    <div>
-        <a href="/">🩺 AI Healthcare</a>
+    <a href="/" class="logo">🩺 AI Healthcare</a>
+
+    <div class="links">
+        <a href="/">Home</a>
+        <a href="/">Check Symptoms</a>
+        <a href="/history">History</a>
     </div>
-
-```
-<div>
-    <a href="/">Home</a>
-    <a href="/history">History</a>
-</div>
-```
-
 </nav>
 
-<div class="container">
+<div class="page-header">
+    <div class="tag">✨ AI POWERED HEALTHCARE</div>
+    <h1>Health Assessment Result</h1>
+    <p>Your symptom assessment summary is ready.</p>
+</div>
 
+<main class="container">
 
 {% if emergency %}
 
-    <div class="icon">🚨</div>
+    <div class="emergency-card">
 
-    <h1>Emergency Warning</h1>
+        <div class="result-icon">🚨</div>
 
-    <div class="emergency">
-        <p><strong>You selected an emergency-related symptom.</strong></p>
+        <h2>Emergency Warning</h2>
 
-        <p>
-            Chest pain or serious difficulty breathing can require
-            immediate medical attention.
-        </p>
+        <div class="emergency-message">
+            <p><strong>You selected an emergency-related symptom.</strong></p>
 
-        <p>
-            <strong>
-                Please seek urgent medical help or contact your local emergency service.
-            </strong>
-        </p>
-    </div>
+            <p>
+                Chest pain or serious difficulty breathing can require
+                immediate medical attention.
+            </p>
 
-    <div class="symptoms">
-        <h3>Selected Symptoms</h3>
-        <p>{{ symptoms }}</p>
-    </div>
+            <p>
+                <strong>
+                    Please seek urgent medical help or contact your local
+                    emergency service immediately.
+                </strong>
+            </p>
+        </div>
 
-    <div class="buttons">
-        <a href="/" class="btn emergency-btn">🔄 Check Again</a>
-        <a href="/history" class="btn">📋 View History</a>
+        <div class="section">
+            <h3>Selected Symptoms</h3>
+            <p class="symptom-text">{{ symptoms }}</p>
+        </div>
+
+        <div class="buttons">
+            <a href="/" class="btn">Check Again</a>
+            <a href="/history" class="btn btn-secondary">View History</a>
+        </div>
+
     </div>
 
 {% else %}
 
-    <div class="icon">🤖</div>
+    <div class="result-card">
 
-    <h1>Prediction Result</h1>
+        <div class="result-icon">🤖</div>
 
-    <div class="prediction">
-        {{ prediction }}
-    </div>
+        <p class="result-label">AI PREDICTED CONDITION</p>
 
-    <div class="confidence-title">
-        📊 Prediction Confidence
-    </div>
-
-    {% if confidence != "N/A" %}
-
-        <div class="progress-container">
-            <div class="progress-bar" id="confidenceBar"></div>
+        <div class="prediction">
+            {{ prediction }}
         </div>
 
-        <div class="confidence-value">
-            {{ confidence }}
-        </div>
+        <div class="section">
 
-        <script>
-            const confidenceText = "{{ confidence }}";
+            <h3>📊 Prediction Confidence</h3>
 
-            const confidenceNumber =
-                parseFloat(confidenceText.replace("%", ""));
+            {% if confidence != "N/A" %}
 
-            document.getElementById("confidenceBar").style.width =
-                confidenceNumber + "%";
-        </script>
+                <div class="confidence-value">
+                    {{ confidence }}
+                </div>
 
-    {% else %}
+                <div class="progress-container">
+                    <div class="progress-bar" id="confidenceBar"></div>
+                </div>
 
-        <div class="confidence-value">
-            N/A
-        </div>
+                <script>
+                    const confidenceText = {{ confidence|tojson }};
+                    const confidenceNumber = parseFloat(
+                        String(confidenceText).replace("%", "")
+                    );
 
-    {% endif %}
+                    if (Number.isFinite(confidenceNumber)) {
+                        const safeValue = Math.max(
+                            0, Math.min(100, confidenceNumber)
+                        );
 
-    <div class="symptoms">
-        <h3>🤒 Selected Symptoms</h3>
-        <p>{{ symptoms }}</p>
-    </div>
-
-    <div class="advice">
-        <h3>💡 General Health Advice</h3>
-
-        <ul>
-            {% if advice %}
-
-                {% for item in advice %}
-                    <li>{{ item }}</li>
-                {% endfor %}
+                        window.addEventListener("DOMContentLoaded", () => {
+                            document.getElementById("confidenceBar").style.width =
+                                safeValue + "%";
+                        });
+                    }
+                </script>
 
             {% else %}
 
-                <li>Get adequate rest and sleep.</li>
-                <li>Drink enough water and stay hydrated.</li>
-                <li>Monitor your symptoms regularly.</li>
-                <li>Maintain a healthy and balanced diet.</li>
-                <li>
-                    Consult a healthcare professional if symptoms become
-                    severe or persistent.
-                </li>
+                <div class="confidence-value">N/A</div>
 
             {% endif %}
-        </ul>
-    </div>
 
-    <div class="disclaimer">
-        ⚠️ <strong>Medical Disclaimer:</strong>
+        </div>
 
-        This application is an educational AI-based symptom prediction
-        system. It does not provide a medical diagnosis and should not
-        replace advice from a qualified healthcare professional.
-    </div>
+        <div class="section">
 
-    <div class="buttons">
-        <a href="/" class="btn">🔄 Check Again</a>
-        <a href="/history" class="btn">📋 View History</a>
+            <h3>🤒 Selected Symptoms</h3>
+
+            <p class="symptom-text">{{ symptoms }}</p>
+
+        </div>
+
+        <div class="section advice">
+
+            <h3>💡 General Health Recommendations</h3>
+
+            <ul>
+
+                {% if advice %}
+
+                    {% for item in advice %}
+                        <li>{{ item }}</li>
+                    {% endfor %}
+
+                {% else %}
+
+                    <li>Get adequate rest and sleep.</li>
+                    <li>Drink enough water and stay hydrated.</li>
+                    <li>Monitor your symptoms regularly.</li>
+                    <li>Maintain a healthy and balanced diet.</li>
+                    <li>Consult a healthcare professional if symptoms become severe or persistent.</li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+        <div class="disclaimer">
+            ⚠️ <strong>Medical Disclaimer:</strong>
+            This application is an educational AI-based symptom prediction
+            system. It does not provide a medical diagnosis and should not
+            replace advice from a qualified healthcare professional.
+        </div>
+
+        <div class="buttons">
+            <a href="/" class="btn">🔄 Check Again</a>
+            <a href="/history" class="btn btn-secondary">📋 View History</a>
+        </div>
+
     </div>
 
 {% endif %}
-```
 
-</div>
+</main>
+
+<footer>
+    © 2026 AI Healthcare Symptom Assistant | Educational Purpose Only
+</footer>
 
 </body>
 </html>

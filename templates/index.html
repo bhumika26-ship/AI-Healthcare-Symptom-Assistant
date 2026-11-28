@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,102 +8,374 @@
     <title>AI Healthcare Symptom Assistant</title>
 
     <style>
-        body {
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #222;
         }
 
+        body {
+            background: #f8faff;
+            color: #1e293b;
+        }
+
+        /* NAVBAR */
         nav {
-            background: #1e3a5f;
-            padding: 18px;
-            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        nav a {
-            color: white;
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
             text-decoration: none;
-            margin: 0 15px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .auth-btn {
+            background: #2563eb;
+            color: white !important;
+            padding: 10px 17px;
+            border-radius: 8px;
+        }
+
+        .signup-btn {
+            background: #eff6ff;
+            color: #2563eb !important;
+            border: 1px solid #bfdbfe;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+        }
+
+        .welcome-user {
+            color: #2563eb;
+            font-size: 14px;
             font-weight: bold;
         }
 
-        .container {
-            max-width: 850px;
-            margin: 40px auto;
+        /* HERO */
+        .hero {
+            padding: 85px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(120deg, #eff6ff, #f5f3ff);
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            line-height: 1.2;
+            color: #172554;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: #2563eb;
+        }
+
+        .hero-content p {
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-button:hover {
+            background: #1d4ed8;
+        }
+
+        .hero-icon {
+            font-size: 150px;
+            text-align: center;
+            min-width: 250px;
+        }
+
+        /* FEATURES */
+        .section {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 32px;
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            margin-bottom: 38px;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
             background: white;
-            padding: 35px;
+            padding: 30px 22px;
             border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 25px rgba(15,23,42,0.06);
+            border: 1px solid #eaf0fa;
         }
 
-        h1 {
-            text-align: center;
-            color: #1e3a5f;
+        .feature-card .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
         }
 
-        .subtitle {
+        .feature-card h3 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* SYMPTOMS */
+        .symptom-section {
+            background: #eff6ff;
+            padding: 65px 8%;
             text-align: center;
-            color: #666;
+        }
+
+        .symptom-section h2 {
+            font-size: 32px;
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .symptom-section > p {
+            color: #64748b;
             margin-bottom: 30px;
         }
 
-        .symptoms {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
+        .symptom-box {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(15,23,42,0.06);
+            text-align: left;
         }
 
-        .symptom {
-            background: #f1f5f9;
+        .symptom-box h3 {
+            color: #1e40af;
+            margin-bottom: 20px;
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .symptom-option {
+            background: #f8faff;
             padding: 14px;
             border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 9px;
             cursor: pointer;
+            font-size: 14px;
         }
 
-        .symptom:hover {
-            background: #e2e8f0;
+        .symptom-option input {
+            accent-color: #2563eb;
+            width: 16px;
+            height: 16px;
+        }
+
+        .symptom-option:hover {
+            border-color: #2563eb;
+        }
+
+        .selected-count {
+            color: #2563eb;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 14px;
         }
 
         .emergency {
-            margin-top: 25px;
-            padding: 15px;
-            background: #fff3cd;
-            border-left: 5px solid #ff9800;
-            border-radius: 8px;
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            padding: 17px;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            line-height: 1.6;
+            font-size: 14px;
         }
 
-        button {
+        .submit-btn {
             width: 100%;
-            margin-top: 30px;
             padding: 15px;
-            border: none;
-            border-radius: 8px;
-            background: #1e3a5f;
+            background: #2563eb;
             color: white;
-            font-size: 17px;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
         }
 
-        button:hover {
-            background: #16304d;
+        .submit-btn:hover {
+            background: #1d4ed8;
         }
 
-        .disclaimer {
-            margin-top: 25px;
-            font-size: 13px;
-            color: #777;
+        .login-required {
             text-align: center;
+            padding: 30px;
+            background: #eff6ff;
+            border-radius: 12px;
+            color: #1e40af;
         }
 
-        @media (max-width: 600px) {
-            .symptoms {
+        .login-required p {
+            margin: 15px 0 22px;
+            line-height: 1.6;
+        }
+
+        /* FLASH MESSAGES */
+        .flash-messages {
+            max-width: 850px;
+            margin: 20px auto 0;
+            padding: 0 15px;
+        }
+
+        .flash {
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .flash.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .flash.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            line-height: 1.8;
+        }
+
+        footer p {
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            nav {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 6%;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .hero-icon {
+                font-size: 100px;
+            }
+
+            .features {
                 grid-template-columns: 1fr;
             }
 
-            .container {
-                margin: 20px;
-                padding: 25px;
+            .symptom-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .symptom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .symptom-box {
+                padding: 20px;
+            }
+
+            .nav-links {
+                gap: 12px;
             }
         }
     </style>
@@ -109,114 +383,273 @@
 
 <body>
 
-<nav>
-    <a href="/">🏠 Home</a>
-    <a href="/">🔍 Check Symptoms</a>
-    <a href="/history">📋 History</a>
-</nav>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">🩺 AI Healthcare</div>
 
-<div class="container">
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#symptoms">Check Symptoms</a>
 
-    <h1>🩺 AI Healthcare Symptom Assistant</h1>
+            {% if session.get('user_id') %}
+                <a href="/history">History</a>
+                <span class="welcome-user">
+                    Hi, {{ session.get('user_name') }}!
+                </span>
+                <a href="/logout" class="auth-btn logout-btn">Logout</a>
+            {% else %}
+                <a href="/login" class="auth-btn">Login</a>
+                <a href="/signup" class="auth-btn signup-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
 
-    <p class="subtitle">
-        Select the symptoms you are experiencing
-    </p>
+    <!-- FLASH MESSAGES -->
+    <div class="flash-messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+    </div>
 
-    <form method="POST" action="/predict">
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>
+                Your Health, <span>Our Priority.</span>
+            </h1>
 
-        <div class="symptoms">
+            <p>
+                Welcome to AI Healthcare Symptom Assistant.
+                Select your symptoms and let our Machine Learning
+                model provide a possible health prediction and
+                general health guidance.
+            </p>
 
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="fever">
-                Fever
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="cough">
-                Cough
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="cold">
-                Cold
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="headache">
-                Headache
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="fatigue">
-                Fatigue
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="body_pain">
-                Body Pain
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="sore_throat">
-                Sore Throat
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="nausea">
-                Nausea
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="vomiting">
-                Vomiting
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="stomach_pain">
-                Stomach Pain
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="dizziness">
-                Dizziness
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="weakness">
-                Weakness
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="chest_pain">
-                🚨 Chest Pain
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="shortness_of_breath">
-                🚨 Shortness of Breath
-            </label>
-
+            <a href="#symptoms" class="hero-button">
+                Check Your Symptoms →
+            </a>
         </div>
 
-        <div class="emergency">
-            ⚠️ <b>Emergency symptoms:</b>
-            If you have severe chest pain or serious difficulty breathing,
-            seek immediate medical attention.
+        <div class="hero-icon">
+            🩺
         </div>
+    </section>
 
-        <button type="submit">
-            🔍 Check Symptoms
-        </button>
+    <!-- FEATURES SECTION -->
+    <section class="section" id="features">
+        <h2>Why Choose Our Assistant?</h2>
 
-    </form>
+        <p class="section-subtitle">
+            Smart technology to help you understand your symptoms.
+        </p>
 
-    <p class="disclaimer">
-        ⚕️ This application is for educational purposes only and
-        does not replace professional medical advice.
-    </p>
+        <div class="features">
 
-</div>
+            <div class="feature-card">
+                <div class="icon">🤖</div>
+                <h3>AI Powered</h3>
+                <p>
+                    Uses a Machine Learning model to analyze
+                    the symptoms selected by the user.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Quick Prediction</h3>
+                <p>
+                    Get a quick possible prediction and
+                    general health information.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📋</div>
+                <h3>Prediction History</h3>
+                <p>
+                    Registered users can view their previous
+                    symptom prediction records.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SYMPTOM CHECKER -->
+    <section class="symptom-section" id="symptoms">
+
+        <h2>AI Symptom Checker</h2>
+
+        <p>
+            Select the symptoms you are experiencing.
+        </p>
+
+        <div class="symptom-box">
+
+            {% if session.get('user_id') %}
+
+                <form method="POST" action="/predict">
+
+                    <h3>Select Your Symptoms</h3>
+
+                    <div class="symptom-grid">
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="fever">
+                            Fever
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="cough">
+                            Cough
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="cold">
+                            Cold
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="headache">
+                            Headache
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="fatigue">
+                            Fatigue
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="body_pain">
+                            Body Pain
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="sore_throat">
+                            Sore Throat
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="nausea">
+                            Nausea
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="vomiting">
+                            Vomiting
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="stomach_pain">
+                            Stomach Pain
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="dizziness">
+                            Dizziness
+                        </label>
+
+                        <label class="symptom-option">
+                            <input type="checkbox" name="symptoms" value="weakness">
+                            Weakness
+                        </label>
+
+                    </div>
+
+                    <p class="selected-count" id="selectedCount">
+                        0 symptoms selected
+                    </p>
+
+                    <div class="emergency">
+                        <strong>⚠️ Emergency Warning</strong>
+                        <p>
+                            If you experience chest pain, severe
+                            breathing difficulty, or another
+                            medical emergency, seek immediate
+                            medical attention. Do not rely on
+                            this application.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Analyze My Symptoms →
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <div class="login-required">
+                    <h3>🔐 Login Required</h3>
+
+                    <p>
+                        Please login or create an account to
+                        use the AI Symptom Checker and save
+                        your prediction history.
+                    </p>
+
+                    <a href="/login" class="hero-button">
+                        Login
+                    </a>
+
+                    <a href="/signup" class="hero-button">
+                        Sign Up
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>🩺 AI Healthcare Symptom Assistant</h3>
+
+        <p>
+            AI-powered healthcare assistance for educational purposes.
+        </p>
+
+        <p>
+            © 2026 AI Healthcare Symptom Assistant. All Rights Reserved.
+        </p>
+
+        <p>
+            Disclaimer: This application is not a substitute
+            for professional medical advice or diagnosis.
+        </p>
+    </footer>
+
+    <!-- SELECTED SYMPTOMS COUNTER -->
+    <script>
+        const checkboxes = document.querySelectorAll(
+            'input[name="symptoms"]'
+        );
+
+        const selectedCount = document.getElementById('selectedCount');
+
+        function updateCount() {
+            const count = document.querySelectorAll(
+                'input[name="symptoms"]:checked'
+            ).length;
+
+            if (selectedCount) {
+                selectedCount.textContent =
+                    count + (count === 1
+                        ? " symptom selected"
+                        : " symptoms selected");
+            }
+        }
+
+        checkboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', updateCount);
+        });
+    </script>
 
 </body>
-</html>c
+</html>
