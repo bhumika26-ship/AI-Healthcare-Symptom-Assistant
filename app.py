@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, redirect
+import os
+from flask import Flask, render_template, request
 import pickle
 import sqlite3
 from datetime import datetime
@@ -9,8 +10,7 @@ app = Flask(__name__)
 with open("symptom_model.pkl", "rb") as file:
     model = pickle.load(file)
 
-
-# Symptoms used by the ML model
+# Symptoms used by ML model
 SYMPTOMS = [
     "fever",
     "cough",
@@ -26,57 +26,52 @@ SYMPTOMS = [
     "weakness"
 ]
 
-
-# Disease-specific educational health advice
+# Health advice
 HEALTH_ADVICE = {
-
     "Flu": [
         "Get plenty of rest and sleep.",
-        "Drink enough water and stay hydrated.",
-        "Monitor your temperature and symptoms.",
-        "Eat light and nutritious food.",
-        "If symptoms become severe or persistent, consult a healthcare professional."
+        "Drink enough water.",
+        "Monitor your temperature.",
+        "Eat nutritious food.",
+        "Consult a doctor if symptoms persist."
     ],
 
     "Common Cold": [
-        "Get adequate rest and sleep.",
-        "Drink warm fluids and stay hydrated.",
-        "Keep yourself comfortable and avoid excessive exertion.",
-        "Maintain a healthy and balanced diet.",
-        "Consult a healthcare professional if symptoms become severe or persistent."
+        "Get adequate rest.",
+        "Drink warm fluids.",
+        "Stay hydrated.",
+        "Maintain a healthy diet.",
+        "Consult a doctor if symptoms worsen."
     ],
 
     "Migraine": [
-        "Rest in a quiet and comfortable environment.",
-        "Stay hydrated by drinking enough water.",
-        "Avoid known triggers if they worsen your symptoms.",
-        "Maintain regular sleep and meal schedules.",
-        "Seek professional medical advice if headaches are severe, unusual, or persistent."
+        "Rest in a quiet environment.",
+        "Drink enough water.",
+        "Avoid headache triggers.",
+        "Maintain regular sleep.",
+        "Consult a doctor for severe headaches."
     ],
 
     "Throat Infection": [
-        "Drink plenty of fluids to stay hydrated.",
-        "Warm liquids may help keep the throat comfortable.",
-        "Get adequate rest and sleep.",
-        "Avoid activities that make your throat discomfort worse.",
-        "Consult a healthcare professional if symptoms are severe or persistent."
+        "Drink plenty of fluids.",
+        "Try warm liquids for comfort.",
+        "Get adequate rest.",
+        "Avoid throat irritants.",
+        "Consult a doctor if symptoms persist."
     ],
 
     "Gastrointestinal Infection": [
-        "Drink enough fluids to help prevent dehydration.",
-        "Eat light and easily tolerated foods.",
+        "Drink enough fluids.",
+        "Eat light food.",
         "Get adequate rest.",
-        "Monitor symptoms such as vomiting or stomach pain.",
-        "Seek medical advice if symptoms are severe or signs of dehydration occur."
+        "Monitor vomiting and stomach pain.",
+        "Seek medical advice if symptoms worsen."
     ]
 }
 
-
-# Initialize SQLite database
+# Initialize database
 def init_db():
-
     conn = sqlite3.connect("healthcare.db")
-
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -99,20 +94,16 @@ init_db()
 # Home page
 @app.route("/")
 def home():
-
     return render_template("index.html")
 
 
-# Prediction route
+# Prediction page
 @app.route("/predict", methods=["POST"])
 def predict():
 
     selected_symptoms = request.form.getlist("symptoms")
 
-
-    # No symptoms selected
     if not selected_symptoms:
-
         return render_template(
             "result.html",
             prediction="No Symptoms Selected",
@@ -120,11 +111,10 @@ def predict():
             symptoms="None",
             advice=[
                 "Please select at least one symptom.",
-                "Then try checking your symptoms again."
+                "Try again after selecting symptoms."
             ],
             emergency=False
         )
-
 
     # Emergency symptoms
     emergency_symptoms = [
@@ -132,85 +122,59 @@ def predict():
         "shortness_of_breath"
     ]
 
-
-    # Check emergency symptoms
     emergency = any(
         symptom in selected_symptoms
         for symptom in emergency_symptoms
     )
 
-
-    # Emergency warning
     if emergency:
-
-        symptoms_text = ", ".join(selected_symptoms)
-
         return render_template(
             "result.html",
             prediction="Emergency Warning",
             confidence="N/A",
-            symptoms=symptoms_text,
-            advice=[],
+            symptoms=", ".join(selected_symptoms),
+            advice=[
+                "Seek emergency medical care immediately."
+            ],
             emergency=True
         )
 
+    # Convert symptoms into ML input
+    input_data = [
+        1 if symptom in selected_symptoms else 0
+        for symptom in SYMPTOMS
+    ]
 
-    # Convert selected symptoms into ML input
-    input_data = []
-
-    for symptom in SYMPTOMS:
-
-        if symptom in selected_symptoms:
-            input_data.append(1)
-
-        else:
-            input_data.append(0)
-
-
-    # Make prediction
+    # Predict disease
     prediction = model.predict([input_data])[0]
-
 
     # Calculate confidence
     try:
-
         probabilities = model.predict_proba([input_data])
-
-        confidence = max(probabilities[0]) * 100
-
-        confidence = round(confidence, 1)
-
+        confidence = round(max(probabilities[0]) * 100, 1)
     except Exception:
-
         confidence = "N/A"
 
-
-    # Get disease-specific advice
+    # Get health advice
     advice = HEALTH_ADVICE.get(
         str(prediction),
         [
-            "Get adequate rest and sleep.",
-            "Drink enough water and stay hydrated.",
-            "Monitor your symptoms regularly.",
-            "Maintain a healthy and balanced diet.",
-            "Consult a healthcare professional if symptoms become severe or persistent."
+            "Get adequate rest.",
+            "Drink enough water.",
+            "Monitor your symptoms.",
+            "Maintain a healthy diet.",
+            "Consult a healthcare professional."
         ]
     )
 
-
-    # Convert symptoms to text
     symptoms_text = ", ".join(selected_symptoms)
 
-
-    # Current date and time
     date_time = datetime.now().strftime(
         "%d-%m-%Y %I:%M %p"
     )
 
-
-    # Save prediction to database
+    # Save history
     conn = sqlite3.connect("healthcare.db")
-
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -219,13 +183,13 @@ def predict():
         VALUES (?, ?, ?, ?)
     """, (
         symptoms_text,
-        prediction,
-        confidence,
+        str(prediction),
+        str(confidence),
         date_time
     ))
+
     conn.commit()
     conn.close()
-
 
     return render_template(
         "result.html",
@@ -233,7 +197,7 @@ def predict():
         confidence=confidence,
         symptoms=symptoms_text,
         advice=advice,
-        emergency=emergency
+        emergency=False
     )
 
 
@@ -244,9 +208,23 @@ def history():
     conn = sqlite3.connect("healthcare.db")
     cursor = conn.cursor()
 
-    cursor.execute("SELECT * FROM history ORDER BY date_time DESC")
-    rows = cursor.fetchall()
+    cursor.execute(
+        "SELECT * FROM history ORDER BY id DESC"
+    )
 
+    rows = cursor.fetchall()
     conn.close()
 
-    return render_template("history.html", history=rows)
+    return render_template(
+        "history.html",
+        history=rows
+    )
+
+
+# Run Flask application
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5001)),
+        debug=False
+    )
