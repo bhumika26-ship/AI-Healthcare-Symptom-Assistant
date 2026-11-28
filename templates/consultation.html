@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Consultation</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+<h1>AI Healthcare Consultation</h1>
+
+<p>Welcome to your AI Healthcare Assistant.</p>
+
+<p>Select your symptoms to receive an ML-based prediction
+and general health advice.</p>
+
+<a href="{{ url_for('symptom_checker') }}" class="btn">
+Start Consultation
+</a>
+
+<br><br>
+<a href="{{ url_for('home') }}">Back to Dashboard</a>
+</main>
+</body>
+</html>

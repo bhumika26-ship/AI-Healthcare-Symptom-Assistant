@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Emergency Information</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+<h1 style="color:#d93636;">Emergency Information</h1>
+
+<div class="notice">
+<strong>Important:</strong>
+If you have severe chest pain or serious breathing
+difficulty, seek emergency medical help immediately.
+</div>
+
+<h3>Emergency Symptoms</h3>
+<ul>
+<li>Severe chest pain</li>
+<li>Difficulty breathing</li>
+<li>Unconsciousness</li>
+<li>Severe bleeding</li>
+<li>Sudden severe weakness</li>
+</ul>
+
+<h3>Emergency Contact</h3>
+<p>India emergency helpline: <strong>112</strong></p>
+
+<a href="{{ url_for('home') }}">Back to Dashboard</a>
+</main>
+</body>
+</html>

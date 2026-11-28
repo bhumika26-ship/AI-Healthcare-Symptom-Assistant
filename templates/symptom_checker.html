@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Symptom Checker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+
+<h1>AI Symptom Checker</h1>
+<p>Select the symptoms you are experiencing.</p>
+
+<form action="{{ url_for('predict') }}" method="POST">
+
+<div class="symptoms">
+{% for symptom in [
+'fever','cough','cold','headache','fatigue',
+'body_pain','sore_throat','nausea','vomiting',
+'stomach_pain','dizziness','weakness'
+] %}
+<label class="symptom">
+<input type="checkbox" name="symptoms" value="{{ symptom }}">
+{{ symptom.replace('_',' ').title() }}
+</label>
+{% endfor %}
+
+<label class="symptom emergency">
+<input type="checkbox" name="symptoms" value="chest_pain">
+Chest Pain
+</label>
+
+<label class="symptom emergency">
+<input type="checkbox" name="symptoms" value="shortness_of_breath">
+Shortness of Breath
+</label>
+</div>
+
+<button class="btn" type="submit">Analyze Symptoms</button>
+</form>
+
+<a href="{{ url_for('home') }}">Back to Dashboard</a>
+</main>
+</body>
+</html>

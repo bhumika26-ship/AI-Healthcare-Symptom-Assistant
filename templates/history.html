@@ -1,290 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Prediction History</title>
+    <title>Prediction History | MediAI</title>
 
-    <style>
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #222;
-        }
-
-        nav {
-            background: #1e3a5f;
-            padding: 18px;
-            text-align: center;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            text-align: center;
-            color: #1e3a5f;
-        }
-
-        .stats {
-            text-align: center;
-            background: #eef6ff;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 25px 0;
-        }
-
-        .stats-number {
-            font-size: 35px;
-            font-weight: bold;
-            color: #1e3a5f;
-        }
-
-        .stats-text {
-            color: #666;
-            margin-top: 5px;
-        }
-
-        .table-container {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        th {
-            background: #1e3a5f;
-            color: white;
-            padding: 14px;
-        }
-
-        td {
-            padding: 13px;
-            border-bottom: 1px solid #ddd;
-            text-align: center;
-        }
-
-        tr:hover {
-            background: #f5f8fc;
-        }
-
-        .prediction {
-            font-weight: bold;
-        }
-
-        .buttons {
-            text-align: center;
-            margin-top: 30px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 12px 20px;
-            margin: 5px;
-            border-radius: 7px;
-            text-decoration: none;
-            color: white;
-            background: #1e3a5f;
-        }
-
-        .clear {
-            background: #c62828;
-        }
-
-        .clear:hover {
-            background: #a61c1c;
-        }
-
-        .button:hover {
-            opacity: 0.9;
-        }
-
-        .empty {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
-
-        .disclaimer {
-            text-align: center;
-            color: #777;
-            font-size: 13px;
-            margin-top: 30px;
-        }
-
-    </style>
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 
 <body>
 
+<nav class="navbar">
 
-<nav>
+    <a class="brand" href="/">
+        ✚ MediAI
+    </a>
 
-    <a href="/">🏠 Home</a>
-
-    <a href="/">🔍 Check Symptoms</a>
-
-    <a href="/history">📋 History</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">
+            Logout
+        </a>
+    </div>
 
 </nav>
 
 
-<div class="container">
+<main class="history-container">
 
+    <span class="eyebrow">
+        YOUR HEALTH RECORDS
+    </span>
 
-    <h1>
-        📋 Prediction History
-    </h1>
+    <h1>Prediction History</h1>
 
-
-    <!-- Total Predictions -->
-
-    <div class="stats">
-
-        <div class="stats-number">
-            {{ total_predictions }}
-        </div>
-
-        <div class="stats-text">
-            Total Predictions
-        </div>
-
-    </div>
+    <p class="muted">
+        View your previous symptom analyses.
+    </p>
 
 
     {% if records %}
 
+        <div class="history-list">
 
-    <div class="table-container">
+            {% for record in records %}
 
-        <table>
+                <div class="history-card">
 
-            <thead>
+                    <div>
 
-                <tr>
+                        <h3>
+                            {{ record['prediction'] }}
+                        </h3>
 
-                    <th>Date & Time</th>
+                        <p>
+                            <strong>Symptoms:</strong>
+                            {{ record['symptoms'] }}
+                        </p>
 
-                    <th>Symptoms</th>
+                        <p>
+                            <strong>Confidence:</strong>
+                            {{ record['confidence'] or 'Not available' }}
+                        </p>
 
-                    <th>Prediction</th>
+                        <small>
+                            {{ record['date_time'] or 'Date not available' }}
+                        </small>
 
-                    <th>Confidence</th>
+                    </div>
 
-                </tr>
+                    <span class="history-icon">
+                        📋
+                    </span>
 
-            </thead>
+                </div>
 
+            {% endfor %}
 
-            <tbody>
-
-                {% for record in records %}
-
-                <tr>
-
-                    <td>
-                        {{ record[0] }}
-                    </td>
-
-                    <td>
-                        {{ record[1] }}
-                    </td>
-
-                    <td class="prediction">
-                        {{ record[2] }}
-                    </td>
-
-                    <td>
-                        {{ record[3] }}
-                    </td>
-
-                </tr>
-
-                {% endfor %}
-
-            </tbody>
-
-        </table>
-
-    </div>
-
+        </div>
 
     {% else %}
 
-    <div class="empty">
+        <div class="empty-state">
 
-        <h3>
-            📭 No Prediction History
-        </h3>
+            <div>📂</div>
 
-        <p>
-            Your prediction history will appear here.
-        </p>
+            <h3>No Prediction History Yet</h3>
 
-    </div>
+            <p>
+                Start by checking your symptoms.
+            </p>
+
+            <a href="/" class="primary-btn">
+                Check Symptoms →
+            </a>
+
+        </div>
 
     {% endif %}
 
-
-    <!-- Buttons -->
-
-    <div class="buttons">
-
-        <a href="/" class="button">
-            ← Check Symptoms
-        </a>
-
-        {% if records %}
-
-        <a href="/clear-history"
-           class="button clear"
-           onclick="return confirm('Are you sure you want to clear all prediction history?');">
-
-            🗑️ Clear History
-
-        </a>
-
-        {% endif %}
-
-    </div>
-
-
-    <p class="disclaimer">
-
-        ⚕️ This application is for educational purposes only
-        and does not replace professional medical advice.
-
-    </p>
-
-
-</div>
-
+</main>
 
 </body>
-
 </html>

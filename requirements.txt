@@ -17,3 +17,5 @@ six==1.17.0
 threadpoolctl==3.6.0
 Werkzeug==3.1.8
 gunicorn==27.0.1
+psycopg[binary]
+python-dotenv

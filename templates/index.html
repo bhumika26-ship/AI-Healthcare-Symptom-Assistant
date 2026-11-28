@@ -4,312 +4,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Healthcare Symptom Assistant</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #222;
-        }
-
-        nav {
-            background: #203e66;
-            padding: 18px 5%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #ffd166;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 45px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-        }
-
-        h1 {
-            color: #203e66;
-            text-align: center;
-            margin-bottom: 18px;
-            font-size: 34px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 32px;
-            font-size: 17px;
-        }
-
-        .welcome {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #287a55;
-            font-weight: bold;
-        }
-
-        .symptoms {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .symptom {
-            background: #f0f4f9;
-            padding: 17px;
-            border-radius: 9px;
-            cursor: pointer;
-            font-size: 17px;
-        }
-
-        .symptom:hover {
-            background: #e1eaf5;
-        }
-
-        .symptom input {
-            margin-right: 9px;
-            cursor: pointer;
-        }
-
-        .emergency {
-            background: #fff2ce;
-            border-left: 6px solid orange;
-            padding: 18px;
-            margin-top: 25px;
-            border-radius: 8px;
-            line-height: 1.5;
-        }
-
-        .btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            margin-top: 25px;
-            background: #203e66;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .btn:hover {
-            background: #315b91;
-        }
-
-        .auth-links {
-            text-align: center;
-            margin-top: 25px;
-            color: #555;
-        }
-
-        .auth-links a {
-            color: #203e66;
-            font-weight: bold;
-            text-decoration: none;
-            margin: 0 8px;
-        }
-
-        .flash {
-            padding: 12px;
-            margin-bottom: 15px;
-            border-radius: 7px;
-            background: #e5f3ff;
-            color: #16446a;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-        }
-
-        @media(max-width: 650px) {
-            .container {
-                margin: 20px;
-                padding: 22px;
-            }
-
-            h1 {
-                font-size: 25px;
-            }
-
-            .symptoms {
-                grid-template-columns: 1fr;
-            }
-
-            nav {
-                gap: 16px;
-            }
-
-            nav a {
-                font-size: 14px;
-            }
-        }
-    </style>
+    <title>MediAI | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
 
-<nav>
-    <a href="/">🏠 Home</a>
-    <a href="#symptoms">🔍 Check Symptoms</a>
-
-    {% if session.get('user_id') %}
-        <a href="/history">📋 History</a>
-        <a href="/logout">🚪 Logout</a>
-    {% else %}
-        <a href="/login">🔐 Login</a>
-        <a href="/signup">📝 Signup</a>
-    {% endif %}
+<nav class="navbar">
+    <a class="brand" href="/">✚ MediAI</a>
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#checker">Symptom Checker</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
 </nav>
 
-<div class="container">
+<header class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">AI POWERED HEALTHCARE</span>
+        <h1>Understand Your Health<br><span>With Intelligent AI.</span></h1>
+        <p>Welcome, {{ name }}! Check your symptoms and explore an AI-powered health prediction.</p>
+        <a href="#checker" class="primary-btn hero-btn">Check Symptoms →</a>
+    </div>
+    <div class="hero-image">🩺</div>
+</header>
 
-    <h1>🩺 AI Healthcare Symptom Assistant</h1>
+<section class="features">
+    <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Prediction</h3>
+        <p>Machine learning based symptom analysis.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Private Account</h3>
+        <p>Your prediction history is linked to your account.</p>
+    </div>
+    <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Health History</h3>
+        <p>Review your previous symptom checks.</p>
+    </div>
+</section>
 
-    {% if session.get('user_id') %}
-        <p class="welcome">
-            Welcome, {{ session.get('user_name') }}!
-        </p>
-    {% endif %}
-
-    <p class="subtitle">
-        Select the symptoms you are experiencing
-    </p>
+<section class="checker-section" id="checker">
+    <div class="section-heading">
+        <span class="eyebrow">PERSONAL HEALTH ASSISTANT</span>
+        <h2>How Are You Feeling Today?</h2>
+        <p>Select the symptoms you are experiencing.</p>
+    </div>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <div class="flash">{{ message }}</div>
-        {% endfor %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
     {% endwith %}
 
-    <form action="/predict" method="POST" id="symptoms">
-
-        <div class="symptoms">
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="fever">
-                Fever
+    <form action="{{ url_for('predict') }}" method="POST">
+        <div class="symptom-grid">
+            {% for key, label in symptoms.items() %}
+            <label class="symptom-option">
+                <input type="checkbox" name="symptoms" value="{{ key }}">
+                <span>{{ label }}</span>
             </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="cough">
-                Cough
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="cold">
-                Cold
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="headache">
-                Headache
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="fatigue">
-                Fatigue
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="body_pain">
-                Body Pain
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="sore_throat">
-                Sore Throat
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="nausea">
-                Nausea
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="vomiting">
-                Vomiting
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="stomach_pain">
-                Stomach Pain
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="dizziness">
-                Dizziness
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="weakness">
-                Weakness
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="chest_pain">
-                🚨 Chest Pain
-            </label>
-
-            <label class="symptom">
-                <input type="checkbox" name="symptoms" value="shortness_of_breath">
-                🚨 Shortness of Breath
-            </label>
-
+            {% endfor %}
         </div>
 
-        <div class="emergency">
-            <strong>⚠️ Emergency Symptoms:</strong>
-            If you have severe chest pain or serious difficulty
-            breathing, seek immediate medical attention.
-        </div>
-
-        <button type="submit" class="btn">
-            🔍 Predict Health Condition
+        <button type="submit" class="primary-btn predict-btn">
+            Analyze My Symptoms →
         </button>
-
     </form>
-
-    {% if not session.get('user_id') %}
-        <div class="auth-links">
-            Already have an account?
-            <a href="/login">Login</a>
-            <br><br>
-            New user?
-            <a href="/signup">Create Account</a>
-        </div>
-    {% endif %}
-
-</div>
+</section>
 
 <footer>
-    AI Healthcare Symptom Assistant | For educational purposes only.
-    Not a substitute for professional medical advice.
+    <h3>✚ MediAI</h3>
+    <p>Smart Healthcare Assistance | AI & Machine Learning</p>
+    <p>© 2026 MediAI. For educational purposes only.</p>
 </footer>
 
 </body>

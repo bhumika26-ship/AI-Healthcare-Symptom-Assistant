@@ -1,5 +1,13 @@
+cat >> .gitignore <<'EOF'
+
+# Local backups and databases
+app_backup.py
+healthcare_backup.db
+*.db
+EOF
+.env
 venv/
 __pycache__/
 *.pyc
-.DS_Store
-healthcare.db
+*.db
+app_backup.py
