@@ -19,3 +19,4 @@ Werkzeug==3.1.8
 gunicorn==27.0.1
 psycopg[binary]
 python-dotenv
+Flask-SQLAlchemy
